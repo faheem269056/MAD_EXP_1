@@ -63,8 +63,8 @@ Mobile-Application-Development-Lab/
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/faheem269056/Mobile-Application-Development-Lab.git
-   cd Mobile-Application-Development-Lab
+   git clone https://github.com/faheem269056/Android-studio-experiments.git
+   cd Android-studio-experiments
    ```
 
 2. **Open in Android Studio:**
