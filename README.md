@@ -1,36 +1,33 @@
-<<<<<<< HEAD
-# Android-studio-
-=======
-# Android Studio - Hello World App 📱
+# Mobile Application Development Lab - Android Studio Hello World 📱
 
-An Android application built using **Kotlin** and **Android Studio**, demonstrating ConstraintLayout design, XML UI customization, and edge-to-edge layout integration on Android emulator (Pixel 3a API 34).
+An Android application developed as part of the **Mobile Application Development Lab** course. Built using **Kotlin** and **Android Studio**, this project demonstrates modern Android layout design using `ConstraintLayout`, dynamic XML UI customization, and running builds on an Android Virtual Device (Pixel 3a API 34).
 
 ---
 
 ## 📌 Project Overview
 
-This project showcases a fundamental Android application setup with Kotlin. It demonstrates updating text dynamically in `activity_main.xml` and running build tasks on an Android Virtual Device (AVD).
+This project showcases a fundamental Android application layout configured with Kotlin. It demonstrates updating text elements dynamically inside `activity_main.xml` and executing build tasks on an Android Emulator.
 
 ### Key Features
-- **Modern Kotlin & Jetpack Integration**: Utilizes AndroidX `AppCompatActivity`, `ConstraintLayout`, and `ViewCompat` for modern Android app architecture.
-- **Edge-to-Edge Display**: Configured window insets handling for modern Android screen designs.
-- **UI Customization**: XML layout (`activity_main.xml`) with ConstraintLayout positioning.
-- **Gradle Build System**: Configured with Kotlin DSL (`build.gradle.kts`) and Version Catalogs (`libs.versions.toml`).
+- **Kotlin & AndroidX Integration**: Built with `AppCompatActivity`, `ConstraintLayout`, and `ViewCompat` for modern Android architecture.
+- **Edge-to-Edge Layout**: Configured with window insets for seamless modern Android screen display.
+- **UI Customization**: XML layout (`activity_main.xml`) utilizing `ConstraintLayout` constraints for precise view positioning.
+- **Gradle Build System**: Managed with Kotlin DSL (`build.gradle.kts`) and Version Catalogs (`libs.versions.toml`).
 
 ---
 
-## 📸 Screenshots & Demonstrations
+## 📸 Screenshots & Output Demonstrations
 
-| Hello World Output | Customized Text: `25MCAR099!` | Customized Text: `anything!` |
+| Hello World Output | Customized Text: `Faheem Pasha Guled!` | Customized Text: `25MCAR0157!` |
 | :---: | :---: | :---: |
-| ![Hello World Screenshot](screenshots/screenshot_hello_world.png) | ![25MCAR099 Screenshot](screenshots/screenshot_25mcar099.png) | ![Anything Screenshot](screenshots/screenshot_anything.png) |
+| ![Hello World](screenshots/screenshot_hello_world.png) | ![Faheem Pasha Guled](screenshots/screenshot_faheem_pasha_guled.png) | ![25MCAR0157](screenshots/screenshot_25mcar0157.png) |
 
 ---
 
-## 🛠️ Project Structure
+## 🛠️ Repository & Project Structure
 
-```
-Hello/
+```text
+Mobile-Application-Development-Lab/
 ├── app/
 │   ├── src/
 │   │   ├── main/
@@ -38,13 +35,17 @@ Hello/
 │   │   │   │   └── MainActivity.kt       # Main Activity logic
 │   │   │   ├── res/
 │   │   │   │   ├── layout/
-│   │   │   │   │   └── activity_main.xml # Layout XML file
+│   │   │   │   │   └── activity_main.xml # Main layout XML file
 │   │   │   │   ├── values/
 │   │   │   │   └── mipmap/
 │   │   │   └── AndroidManifest.xml       # App Manifest
-│   └── build.gradle.kts
-├── screenshots/                            # Application screenshots
-├── build.gradle.kts                        # Root build configuration
+│   └── build.gradle.kts                  # App module build configuration
+├── screenshots/                            # Application screenshot images
+│   ├── screenshot_hello_world.png
+│   ├── screenshot_faheem_pasha_guled.png
+│   └── screenshot_25mcar0157.png
+├── .gitignore                              # Git ignore rules for Android project
+├── build.gradle.kts                        # Root project build configuration
 ├── settings.gradle.kts                     # Project settings
 └── README.md                               # Project documentation
 ```
@@ -54,31 +55,28 @@ Hello/
 ## 🚀 Getting Started & Setup
 
 ### Prerequisites
-- **Android Studio** (Koala / Ladybug or newer recommended)
+- **Android Studio** (Koala / Ladybug or newer)
 - **JDK 17** or higher
-- **Android SDK** API level 34 (or target API configured)
+- **Android SDK** API Level 34
 
 ### How to Run
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/joylynprincita-ai/Android-studio-.git
-   cd Android-studio-
+   git clone https://github.com/faheem269056/Mobile-Application-Development-Lab.git
+   cd Mobile-Application-Development-Lab
    ```
 
 2. **Open in Android Studio:**
-   - Open Android Studio.
+   - Launch Android Studio.
    - Click **Open** and select the cloned project folder.
 
-3. **Sync Gradle:**
-   - Allow Android Studio to download dependencies and sync Gradle automatically.
-
-4. **Run the App:**
-   - Select an emulator (e.g., Pixel 3a API 34) or a connected physical Android device.
-   - Click **Run (Shift + F10)** or the green play button ▶️ in Android Studio.
+3. **Sync & Run:**
+   - Allow Gradle to sync dependencies automatically.
+   - Select an emulator (e.g., Pixel 3a API 34) or connected device.
+   - Click **Run (Shift + F10)**.
 
 ---
 
 ## 📄 License
 This project is open-source and available under the [MIT License](LICENSE).
->>>>>>> 0e774f8 (Initial commit: Add Hello World Android project with screenshots and README)
