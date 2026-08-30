@@ -78,8 +78,8 @@ exp3/
 ### Build & Run
 1. Clone the repository:
    ```bash
-   git clone -b exp3 https://github.com/joylynprincita-ai/Android-studio-.git
-   cd Android-studio-
+   git clone -b exp3 https://github.com/faheem269056/Mobile-Application-Development-Lab.git
+   cd Mobile-Application-Development-Lab
    ```
 2. Open the project in **Android Studio**.
 3. Sync Gradle assets and press **Run** (`Shift + F10`) on an active Android Emulator or physical device.
@@ -87,4 +87,4 @@ exp3/
 ---
 
 ## 🏷️ Branch Information
-This experiment is hosted on branch: `exp3` in [joylynprincita-ai/Android-studio-](https://github.com/joylynprincita-ai/Android-studio-/tree/exp3).
+This experiment is hosted on branch: `exp3` in [faheem269056/Mobile-Application-Development-Lab](https://github.com/faheem269056/Mobile-Application-Development-Lab/tree/exp3).
