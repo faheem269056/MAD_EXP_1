@@ -1,6 +1,6 @@
-# Android Activity Lifecycle Demo (Experiment 2)
+# Android Activity Lifecycle Demo (Experiment 2) - MAD_EXP_1
 
-An Android application demonstrating the complete **Android Activity Lifecycle** using Kotlin. This project displays toast notifications at each lifecycle callback event to help developers observe state transitions during app interactions (e.g., launching, pausing, resuming, stopping, restarting, and destroying the activity).
+An Android application demonstrating the complete **Android Activity Lifecycle** using Kotlin. This project displays interactive Toast notifications at each lifecycle callback event to help developers observe state transitions during app interactions (e.g., launching, pausing, resuming, stopping, restarting, and destroying the activity).
 
 ---
 
@@ -53,20 +53,20 @@ stateDiagram-v2
 
 | Lifecycle Method | Triggered When | Action in App |
 | --- | --- | --- |
-| **`onCreate()`** | Activity is first created. | Initializes activity and sets content view (`R.layout.activity_main`). Displays toast. |
-| **`onStart()`** | Activity becomes visible to user. | Prepares activity to enter foreground. Displays toast. |
-| **`onResume()`** | Activity comes to the foreground and receives user input. | App is ready for user interaction. Displays toast. |
-| **`onPause()`** | Activity loses focus (e.g., dialog appears, navigating away). | Pauses ongoing actions. Displays toast. |
-| **`onStop()`** | Activity is completely hidden. | Releases heavy resources. Displays toast. |
-| **`onRestart()`** | Activity restarts after being stopped. | Called prior to `onStart()` when user returns. Displays toast. |
-| **`onDestroy()`** | Activity is being destroyed (closed or killed). | Final cleanup before activity removal. Displays toast. |
+| **`onCreate()`** | Activity is first created. | Initializes activity and sets content view (`R.layout.activity_main`). Displays Toast notification. |
+| **`onStart()`** | Activity becomes visible to user. | Prepares activity to enter foreground. Displays Toast notification. |
+| **`onResume()`** | Activity comes to the foreground and receives user input. | App is ready for user interaction. Displays Toast notification. |
+| **`onPause()`** | Activity loses focus (e.g., dialog appears, navigating away). | Pauses ongoing actions. Displays Toast notification. |
+| **`onStop()`** | Activity is completely hidden. | Releases heavy resources. Displays Toast notification. |
+| **`onRestart()`** | Activity restarts after being stopped. | Called prior to `onStart()` when user returns. Displays Toast notification. |
+| **`onDestroy()`** | Activity is being destroyed (closed or killed). | Final cleanup before activity removal. Displays Toast notification. |
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-activity_lifecycle/
+MAD_EXP_1/
 ├── app/
 │   ├── src/
 │   │   ├── main/
@@ -99,8 +99,9 @@ activity_lifecycle/
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/joylynprincita-ai/Android-studio-exp-2.git
-   cd Android-studio-exp-2
+   git clone https://github.com/faheem269056/MAD_EXP_1.git
+   cd MAD_EXP_1
+   git checkout exp2
    ```
 
 2. **Open in Android Studio:**
@@ -115,4 +116,4 @@ activity_lifecycle/
 
 ## 📝 Author
 
-Created by [joylynprincita-ai](https://github.com/joylynprincita-ai).
+Created by [faheem269056](https://github.com/faheem269056).
