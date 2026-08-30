@@ -1,6 +1,28 @@
 # Experiment 3: Fragment Master-Detail Interface (exp3)
 
-An Android application built with Kotlin and Android Jetpack Components demonstrating **Master-Detail Flow using Fragments** and **Inter-Fragment Communication** via interface callbacks.
+An Android application built with **Kotlin** and **Android Jetpack Components** demonstrating **Master-Detail Flow using Fragments** and **Inter-Fragment Communication** via interface callbacks.
+
+---
+
+## 🎯 Objective
+To build a multi-fragment Android application that implements a responsive Master-Detail interface and facilitates decoupled inter-fragment communication using callback interfaces and dynamic `FragmentManager` transactions.
+
+---
+
+## 💡 Concept
+- **Master-Detail Pattern**: Divides the screen into a list section (`ListFragment`) and a detail display section (`DetailFragment`).
+- **Dynamic Fragment Transactions**: Uses `supportFragmentManager.beginTransaction()` to replace and display fragments dynamically at runtime without restarting the host `Activity`.
+- **Interface Callbacks**: Implements `ListFragment.OnItemSelectedListener` inside `MainActivity` to decouple fragments and safely pass data between them.
+- **Factory Method & Arguments**: Uses `DetailFragment.newInstance(item)` to bundle arguments into `Fragment` instances.
+
+---
+
+## 🛠️ Technologies Used
+- **IDE**: Android Studio (Ladybug / Jellyfish / Hedgehog)
+- **Language**: Kotlin
+- **Components**: Android Jetpack (`Fragment`, `FragmentManager`, `FragmentTransaction`)
+- **Layouts**: `LinearLayout` (with `layout_weight`), `FrameLayout`, `ListView`, `TextView`
+- **SDK**: API Level 34 / 35 (Android 14 / 15)
 
 ---
 
@@ -68,6 +90,17 @@ exp3/
 
 ---
 
+## 🧪 Test Cases
+
+| Test Case ID | Action / Input | Expected Output | Status |
+| :---: | :---: | :---: | :---: |
+| **TC01** | App Launch (`savedInstanceState == null`) | `ListFragment` rendered in `listContainer` showing item list: `["Android", "Java", "Python", "Kotlin", "Flutter"]` | **Passed** |
+| **TC02** | Click item "Android" | Callback `onItemSelected("Android")` fires and replaces `detailContainer` with `DetailFragment` displaying `"Selected Item:\n\nAndroid"` | **Passed** |
+| **TC03** | Click item "Java" | Callback `onItemSelected("Java")` fires and replaces `detailContainer` with `DetailFragment` displaying `"Selected Item:\n\nJava"` | **Passed** |
+| **TC04** | Click item "Kotlin" | Callback `onItemSelected("Kotlin")` fires and replaces `detailContainer` with `DetailFragment` displaying `"Selected Item:\n\nKotlin"` | **Passed** |
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -83,6 +116,11 @@ exp3/
    ```
 2. Open the project in **Android Studio**.
 3. Sync Gradle assets and press **Run** (`Shift + F10`) on an active Android Emulator or physical device.
+
+---
+
+## 🎯 Conclusion
+The experiment was successfully completed by developing a dynamic Master-Detail interface using Kotlin fragments, interface callbacks for inter-fragment communication, and clean layout container management.
 
 ---
 
