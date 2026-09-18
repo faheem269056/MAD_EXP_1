@@ -1,82 +1,122 @@
-# Mobile Application Development Lab - Android Studio Hello World 📱
+# Experiment 5: Android User Authentication & Dialog Navigation App
 
-An Android application developed as part of the **Mobile Application Development Lab** course. Built using **Kotlin** and **Android Studio**, this project demonstrates modern Android layout design using `ConstraintLayout`, dynamic XML UI customization, and running builds on an Android Virtual Device (Pixel 3a API 34).
-
----
-
-## 📌 Project Overview
-
-This project showcases a fundamental Android application layout configured with Kotlin. It demonstrates updating text elements dynamically inside `activity_main.xml` and executing build tasks on an Android Emulator.
-
-### Key Features
-- **Kotlin & AndroidX Integration**: Built with `AppCompatActivity`, `ConstraintLayout`, and `ViewCompat` for modern Android architecture.
-- **Edge-to-Edge Layout**: Configured with window insets for seamless modern Android screen display.
-- **UI Customization**: XML layout (`activity_main.xml`) utilizing `ConstraintLayout` constraints for precise view positioning.
-- **Gradle Build System**: Managed with Kotlin DSL (`build.gradle.kts`) and Version Catalogs (`libs.versions.toml`).
+An Android application built with **Kotlin** and **Android Studio** demonstrating multi-activity user authentication flow, input validation, custom `AlertDialog` confirmation popups, dynamic intent extra passing, and seamless dashboard navigation.
 
 ---
 
-## 📸 Screenshots & Output Demonstrations
+## 📱 Features
 
-| Hello World Output | Customized Text: `Faheem Pasha Guled!` | Customized Text: `25MCAR0157!` |
-| :---: | :---: | :---: |
-| ![Hello World](screenshots/screenshot_hello_world.png) | ![Faheem Pasha Guled](screenshots/screenshot_faheem_pasha_guled.png) | ![25MCAR0157](screenshots/screenshot_25mcar0157.png) |
+- 🔐 **User Login (`MainActivity`)**: Allows users to enter credentials (Username & Password). Includes validation checks and displays an `AlertDialog` upon successful verification before navigating to the home dashboard.
+- 💬 **Interactive Confirmation (`AlertDialog`)**: Displays a modal alert dialog confirming successful authentication (`Login Successful - Welcome, <username>! You logged in successfully.`) with an OK action to proceed.
+- 📝 **User Registration (`RegisterActivity`)**: Enables new users to create accounts with validation toasts.
+- 🏠 **Personalized Dashboard (`HomeActivity`)**: Receives user parameters dynamically via Android `Intent` extras and displays a customized welcome screen.
+- 🎨 **Clean UI Design**: Built using `LinearLayout`, standard input fields, styled material buttons, and dialog notifications.
 
 ---
 
-## 🛠️ Repository & Project Structure
+## 📸 Screenshots
 
-```text
-Mobile-Application-Development-Lab/
+| 1. Notification Permission Prompt | 2. Login Confirmation Alert (`faheem`) |
+| :---: | :---: |
+| ![Notification Prompt](screenshots/01_notification_dialog.png) | ![Login Dialog faheem](screenshots/02_login_success_dialog_user1.png) |
+| *Permission request on home initialization* | *AlertDialog confirmation for user `faheem`* |
+
+| 3. Home Dashboard (`faheem`) | 4. Login Confirmation Alert (`25MCAR0157`) |
+| :---: | :---: |
+| ![Home Dashboard faheem](screenshots/03_home_dashboard_user1.png) | ![Login Dialog 25MCAR0157](screenshots/04_login_success_dialog_user2.png) |
+| *Personalized home screen for `faheem`* | *AlertDialog confirmation for user `25MCAR0157`* |
+
+| 5. Home Dashboard (`25MCAR0157`) |
+| :---: |
+| ![Home Dashboard 25MCAR0157](screenshots/05_home_dashboard_user2.png) |
+| *Personalized home screen for `25MCAR0157`* |
+
+---
+
+## 🛠️ App Architecture & Navigation Flow
+
+```mermaid
+graph TD
+    A[MainActivity / Login Screen] -->|Click REGISTER| B[RegisterActivity]
+    A -->|Enter Credentials & Click LOGIN| C[AlertDialog: Login Successful]
+    C -->|Click OK| D[HomeActivity Dashboard]
+    B -->|Fill Details & Click REGISTER| A
+```
+
+### Activity Components:
+
+1. **`MainActivity.kt`**:
+   - Binds `username` and `password` input fields.
+   - Validates user input with Toast feedback if fields are blank.
+   - Launches an `AlertDialog` upon successful entry, passing `USERNAME` extra to `HomeActivity` when confirmed.
+   - Redirects to `RegisterActivity` when "Don't have an account? Register" is clicked.
+
+2. **`RegisterActivity.kt`**:
+   - Registration screen for new accounts.
+   - Binds input fields (`registerName`, `registerUsername`, `registerPassword`).
+   - Validates fields before triggering a success notification and navigating back to login.
+
+3. **`HomeActivity.kt`**:
+   - Reads intent extras (`intent.getStringExtra("USERNAME")`).
+   - Dynamically updates `welcomeText` (`Welcome, <username>!`).
+
+---
+
+## 📁 Project Structure
+
+```
+exp5/
 ├── app/
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/com/example/hello/
-│   │   │   │   └── MainActivity.kt       # Main Activity logic
+│   │   │   ├── java/com/example/exp4/
+│   │   │   │   ├── MainActivity.kt        # Login Activity with AlertDialog Logic
+│   │   │   │   ├── RegisterActivity.kt    # Registration Activity Logic
+│   │   │   │   └── HomeActivity.kt        # Personalized Dashboard Logic
 │   │   │   ├── res/
 │   │   │   │   ├── layout/
-│   │   │   │   │   └── activity_main.xml # Main layout XML file
-│   │   │   │   ├── values/
-│   │   │   │   └── mipmap/
-│   │   │   └── AndroidManifest.xml       # App Manifest
-│   └── build.gradle.kts                  # App module build configuration
-├── screenshots/                            # Application screenshot images
-│   ├── screenshot_hello_world.png
-│   ├── screenshot_faheem_pasha_guled.png
-│   └── screenshot_25mcar0157.png
-├── .gitignore                              # Git ignore rules for Android project
-├── build.gradle.kts                        # Root project build configuration
-├── settings.gradle.kts                     # Project settings
-└── README.md                               # Project documentation
+│   │   │   │   │   ├── activity_main.xml     # Login Screen Layout
+│   │   │   │   │   ├── activity_register.xml # Register Screen Layout
+│   │   │   │   │   └── activity_home.xml     # Home Screen Layout
+│   │   │   │   └── values/
+│   │   │   └── AndroidManifest.xml
+│   └── build.gradle.kts
+├── screenshots/
+│   ├── 01_notification_dialog.png
+│   ├── 02_login_success_dialog_user1.png
+│   ├── 03_home_dashboard_user1.png
+│   ├── 04_login_success_dialog_user2.png
+│   └── 05_home_dashboard_user2.png
+├── build.gradle.kts
+├── settings.gradle.kts
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started & Setup
+## 💻 Tech Stack & Requirements
 
-### Prerequisites
-- **Android Studio** (Koala / Ladybug or newer)
-- **JDK 17** or higher
-- **Android SDK** API Level 34
-
-### How to Run
-
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/faheem269056/MAD_EXP_1.git
-   cd MAD_EXP_1
-   ```
-
-2. **Open in Android Studio:**
-   - Launch Android Studio.
-   - Click **Open** and select the cloned project folder.
-
-3. **Sync & Run:**
-   - Allow Gradle to sync dependencies automatically.
-   - Select an emulator (e.g., Pixel 3a API 34) or connected device.
-   - Click **Run (Shift + F10)**.
+- **Language**: Kotlin
+- **Min SDK**: API Level 24 (Android 7.0)
+- **Target SDK**: API Level 36 / 37
+- **UI Components**: `AppCompatActivity`, `AlertDialog`, `LinearLayout`, `EditText`, `Button`, `TextView`, `Toast`
+- **IDE**: Android Studio
 
 ---
 
-## 📄 License
-This project is open-source and available under the [MIT License](LICENSE).
+## 🚀 How to Run the Project
+
+1. Clone the repository and checkout the `exp5` branch:
+   ```bash
+   git clone https://github.com/faheem269056/MAD_EXP_1.git -b exp5
+   ```
+2. Open **Android Studio**.
+3. Select **Open an Existing Project** and open the project directory.
+4. Allow Gradle to sync dependencies automatically.
+5. Select an Emulator (e.g., Pixel 3a API 34) or connect a physical Android device.
+6. Click **Run** (`Shift + F10`) to build and execute the application.
+
+---
+
+## 👤 Author
+Developed by **faheem269056**
